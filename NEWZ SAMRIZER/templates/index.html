@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>News Insight Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Global Styles */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f8;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+header h1 {
+    font-size: 2.8em;
+    font-weight: 700;
+    color: #1f2937;
+}
+header p {
+    font-size: 1.1em;
+    color: #4b5563;
+    margin-top: 10px;
+}
+
+/* Form Styles */
+form {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+input, textarea {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 1em;
+    background: #fff;
+    color: #111827;
+    transition: 0.3s;
+}
+input:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+button {
+    padding: 14px 20px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #1d4ed8;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* Results Cards */
+.results {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    width: 300px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+.card h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #111827;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 6px;
+}
+.card ul {
+    padding-left: 18px;
+    margin-top: 10px;
+}
+.card li {
+    margin-bottom: 8px;
+    font-size: 1em;
+    color: #374151;
+}
+
+/* Error Box */
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid #fca5a5;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Responsive */
+@media(max-width: 1024px) {
+    .results { flex-direction: column; align-items: center; }
+    .card { width: 90%; max-width: 450px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>News Insight Analyzer</h1>
+    <p>Understand news clearly with summaries, pros, and cons in a clean, professional layout.</p>
+</header>
+
+<form method="post">
+    <input type="text" name="news_link" placeholder="Paste news link (optional)">
+    <textarea name="news_description" rows="5" placeholder="Type or paste news description (optional)"></textarea>
+    <button type="submit">Analyze News</button>
+</form>
+
+{% if result %}
+<div class="results">
+    <div class="card">
+        <h2>Summary</h2>
+        <p>{{ result.summary }}</p>
+    </div>
+    <div class="card">
+        <h2>Pros</h2>
+        <ul>
+        {% for pro in result.pros %}
+            <li>{{ pro }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Cons</h2>
+        <ul>
+        {% for con in result.cons %}
+            <li>{{ con }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+</body>
+</html>
